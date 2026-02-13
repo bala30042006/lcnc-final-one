@@ -1282,6 +1282,111 @@
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.5px;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.section-header h4:hover {
+  background: rgba(130, 34, 63, 0.05);
+  color: #82223f;
+}
+
+/* Section Title Editor */
+.section-title-editor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.section-title-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 2px solid #82223f;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  outline: none;
+  background: white;
+  color: #2c3e50;
+}
+
+.section-title-input:focus {
+  border-color: #82223f;
+  box-shadow: 0 0 0 3px rgba(130, 34, 63, 0.1);
+}
+
+.section-editor-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.save-section-title-btn {
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.save-section-title-btn:hover {
+  background: #218838;
+  transform: translateY(-1px);
+}
+
+.cancel-section-title-btn {
+  background: #6c757d;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cancel-section-title-btn:hover {
+  background: #5a6268;
+  transform: translateY(-1px);
+}
+
+/* Section Title Display */
+.section-title-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.section-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.edit-section-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.edit-section-btn:hover {
+  background: #0056b3;
+  transform: translateY(-1px);
 }
 
 .remove-section-btn {

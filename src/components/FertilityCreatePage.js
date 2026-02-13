@@ -13,6 +13,8 @@ const FertilityCreatePage = () => {
   const [formSections, setFormSections] = useState([
     { id: 'section-' + Date.now(), title: 'Untitled Section', fields: [] }
   ]);
+  const [editingSectionId, setEditingSectionId] = useState(null);
+  const [editingSectionTitle, setEditingSectionTitle] = useState('');
 
   // Available components specific to fertility
   const AVAILABLE_COMPONENTS = [
@@ -157,6 +159,39 @@ const FertilityCreatePage = () => {
 
   const removeSection = (sectionId) => {
     setFormSections(prevSections => prevSections.filter(section => section.id !== sectionId));
+  };
+
+  const startEditingSection = (sectionId, currentTitle) => {
+    setEditingSectionId(sectionId);
+    setEditingSectionTitle(currentTitle);
+  };
+
+  const saveSectionTitle = () => {
+    if (editingSectionId && editingSectionTitle.trim()) {
+      setFormSections(prevSections =>
+        prevSections.map(section =>
+          section.id === editingSectionId
+            ? { ...section, title: editingSectionTitle.trim() }
+            : section
+        )
+      );
+      setEditingSectionId(null);
+      setEditingSectionTitle('');
+      success('Section title updated successfully!');
+    }
+  };
+
+  const cancelEditingSection = () => {
+    setEditingSectionId(null);
+    setEditingSectionTitle('');
+  };
+
+  const handleSectionTitleKeyPress = (e) => {
+    if (e.key === 'Enter') {
+      saveSectionTitle();
+    } else if (e.key === 'Escape') {
+      cancelEditingSection();
+    }
   };
 
   const updateSectionTitle = (sectionId, title) => {
@@ -510,13 +545,60 @@ const FertilityCreatePage = () => {
                 formSections.map((section, sectionIndex) => (
                   <div key={section.id} className="form-section">
                     <div className="section-header">
-                      <h4>{section.title.toUpperCase()}</h4>
-                      <button 
-                        className="remove-section-btn"
-                        onClick={() => removeSection(section.id)}
-                      >
-                        Remove Section
-                      </button>
+                      {editingSectionId === section.id ? (
+                        <div className="section-title-editor">
+                          <input
+                            type="text"
+                            value={editingSectionTitle}
+                            onChange={(e) => setEditingSectionTitle(e.target.value)}
+                            onKeyDown={handleSectionTitleKeyPress}
+                            onBlur={saveSectionTitle}
+                            className="section-title-input"
+                            placeholder="Section title..."
+                            autoFocus
+                          />
+                          <div className="section-editor-actions">
+                            <button 
+                              className="save-section-title-btn"
+                              onClick={saveSectionTitle}
+                              title="Save"
+                            >
+                              ✓
+                            </button>
+                            <button 
+                              className="cancel-section-title-btn"
+                              onClick={cancelEditingSection}
+                              title="Cancel"
+                            >
+                              ✕
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="section-title-display">
+                          <h4 
+                            onClick={() => startEditingSection(section.id, section.title)}
+                            title="Click to edit section title"
+                          >
+                            {section.title.toUpperCase()}
+                          </h4>
+                          <div className="section-actions">
+                            <button 
+                              className="edit-section-btn"
+                              onClick={() => startEditingSection(section.id, section.title)}
+                              title="Edit Section Title"
+                            >
+                              ✏️
+                            </button>
+                            <button 
+                              className="remove-section-btn"
+                              onClick={() => removeSection(section.id)}
+                            >
+                              Remove Section
+                            </button>
+                          </div>
+                        </div>
+                      )}
                     </div>
                     <div 
                       className="section-fields"

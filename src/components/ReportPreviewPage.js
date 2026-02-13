@@ -5,6 +5,8 @@ const ReportPreviewPage = () => {
   const [generatedReport, setGeneratedReport] = useState(null);
   const [allReports, setAllReports] = useState([]);
   const [selectedReport, setSelectedReport] = useState(null);
+  const [savedFertilityForms, setSavedFertilityForms] = useState([]);
+  const [selectedFertilityForm, setSelectedFertilityForm] = useState(null);
 
   // Load report data
   useEffect(() => {
@@ -19,6 +21,36 @@ const ReportPreviewPage = () => {
     // Load all reports
     const reports = JSON.parse(localStorage.getItem('allReports') || '[]');
     setAllReports(reports);
+
+    // Load saved fertility forms
+    const fertilityFormStructure = localStorage.getItem('fertilityFormStructure');
+    const fertilityPatientData = localStorage.getItem('fertilityPatientData');
+    
+    if (fertilityFormStructure && fertilityPatientData) {
+      try {
+        const formStructure = JSON.parse(fertilityFormStructure);
+        const patientData = JSON.parse(fertilityPatientData);
+        
+        // Create a combined form object
+        const savedForm = {
+          id: `fertility_${Date.now()}`,
+          formName: 'Fertility Form',
+          patientName: patientData.name || 'Unknown Patient',
+          patientId: patientData.id || 'Unknown',
+          formStructure: formStructure,
+          patientData: patientData,
+          createdAt: new Date().toISOString(),
+          sections: formStructure.map(section => ({
+            title: section.title,
+            fieldsCount: section.fields?.length || 0
+          }))
+        };
+        
+        setSavedFertilityForms([savedForm]);
+      } catch (error) {
+        console.error('Error loading fertility form data:', error);
+      }
+    }
   }, []);
 
   // Print/Download the report
@@ -180,6 +212,16 @@ const ReportPreviewPage = () => {
     }
   };
 
+  // Navigate to fertility fill form with saved data
+  const navigateToFertilityForm = (fertilityForm) => {
+    // Store the form data and patient data
+    localStorage.setItem('fertilityFormStructure', JSON.stringify(fertilityForm.formStructure));
+    localStorage.setItem('fertilityPatientData', JSON.stringify(fertilityForm.patientData));
+    
+    // Navigate to fertility fill form
+    window.location.hash = '#fertility-fill';
+  };
+
   return (
     <div className="report-preview">
       <h2>Patient Report Preview</h2>
@@ -229,6 +271,63 @@ const ReportPreviewPage = () => {
                     }}
                   >
                     Delete
+                  </button>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+
+      {/* Saved Fertility Forms Section */}
+      <div style={{ marginBottom: '2rem' }}>
+        <h3>Saved Fertility Forms ({savedFertilityForms.length})</h3>
+        <div style={{ marginTop: '1rem' }}>
+          {savedFertilityForms.length === 0 ? (
+            <div className="empty-state">
+              <h3>No Saved Fertility Forms</h3>
+              <p>Please go to Patient Profile → Fertility Form to create and save fertility forms.</p>
+            </div>
+          ) : (
+            savedFertilityForms.map((fertilityForm) => (
+              <div
+                key={fertilityForm.id}
+                style={{
+                  background: '#e8f5e8',
+                  border: selectedFertilityForm?.id === fertilityForm.id ? '2px solid #28a745' : '1px solid #c3e6cb',
+                  borderRadius: '4px',
+                  padding: '1rem',
+                  marginBottom: '0.5rem',
+                  cursor: 'pointer',
+                  transition: 'all 0.3s'
+                }}
+                onClick={() => navigateToFertilityForm(fertilityForm)}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div>
+                    <strong>{fertilityForm.formName}</strong>
+                    <br />
+                    <span style={{ color: '#666', fontSize: '14px' }}>
+                      Patient: {fertilityForm.patientName} ({fertilityForm.patientId})
+                    </span>
+                    <br />
+                    <small style={{ color: '#6c757d' }}>
+                      Created: {new Date(fertilityForm.createdAt).toLocaleString()}
+                    </small>
+                    <br />
+                    <small style={{ color: '#28a745', fontWeight: 'bold' }}>
+                      Sections: {fertilityForm.sections?.length || 0}
+                    </small>
+                  </div>
+                  <button
+                    className="btn btn-success"
+                    style={{ padding: '0.5rem 1rem', fontSize: '0.9rem' }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      navigateToFertilityForm(fertilityForm);
+                    }}
+                  >
+                    Open Form
                   </button>
                 </div>
               </div>

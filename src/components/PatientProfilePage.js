@@ -226,7 +226,6 @@ const PatientProfilePage = () => {
                   className="btn btn-primary-modern"
                   onClick={() => setShowTemplateSelection(true)}
                 >
-                  <span className="btn-icon"></span>
                   Generate Report
                 </button>
                 <button 
@@ -238,7 +237,6 @@ const PatientProfilePage = () => {
                   }}
                   style={{ background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' }}
                 >
-                  <span className="btn-icon"></span>
                   Fertility Form
                 </button>
                 <button 
@@ -246,8 +244,32 @@ const PatientProfilePage = () => {
                   onClick={() => setIsEditing(true)}
                   style={{ background: 'linear-gradient(135deg, #11998e 0%, #38ef7d 100%)' }}
                 >
-                  <span className="btn-icon"></span>
                   Edit Profile
+                </button>
+                <button 
+                  className="btn btn-danger-modern"
+                  onClick={() => {
+                    if (window.confirm(`Are you sure you want to delete patient "${patient?.name || 'this patient'}"?`)) {
+                      // Delete patient from localStorage
+                      const savedPatients = localStorage.getItem('patients');
+                      if (savedPatients) {
+                        try {
+                          const patients = JSON.parse(savedPatients);
+                          const updatedPatients = patients.filter(p => p.id !== patient.id);
+                          localStorage.setItem('patients', JSON.stringify(updatedPatients));
+                          success(`Patient "${patient?.name || 'this patient'}" deleted successfully`);
+                          // Navigate back to patient details
+                          window.location.hash = '#patient-details';
+                        } catch (error) {
+                          console.error('Error deleting patient:', error);
+                          error('Failed to delete patient');
+                        }
+                      }
+                    }
+                  }}
+                  style={{ background: 'linear-gradient(135deg, #e74c3c 0%, #c0392b 100%)' }}
+                >
+                  Delete Patient
                 </button>
               </>
             )}
@@ -601,7 +623,6 @@ const PatientProfilePage = () => {
         <div className="form-grid-modern">
           <div className="form-field-modern">
             <label className="form-label-modern">
-              <span className="label-icon">👨‍👩‍👧‍👦</span>
               Next of Kin Name
             </label>
             <input
@@ -617,7 +638,7 @@ const PatientProfilePage = () => {
           
           <div className="form-field-modern">
             <label className="form-label-modern">
-              <span className="label-icon">📞</span>
+            
               Next of Kin Phone
             </label>
             <input
@@ -633,7 +654,6 @@ const PatientProfilePage = () => {
           
           <div className="form-field-modern">
             <label className="form-label-modern">
-              <span className="label-icon">🔗</span>
               Relationship
             </label>
             <input
@@ -658,7 +678,7 @@ const PatientProfilePage = () => {
         <div className="form-grid-modern">
           <div className="form-field-modern">
             <label className="form-label-modern">
-              <span className="label-icon">⚠️</span>
+              
               Medication Allergies
             </label>
             <textarea
@@ -674,7 +694,6 @@ const PatientProfilePage = () => {
           
           <div className="form-field-modern">
             <label className="form-label-modern">
-              <span className="label-icon">🥜</span>
               Food Allergies
             </label>
             <textarea
@@ -690,7 +709,6 @@ const PatientProfilePage = () => {
           
           <div className="form-field-modern">
             <label className="form-label-modern">
-              <span className="label-icon">🌿</span>
               Environmental Allergies
             </label>
             <textarea
@@ -706,7 +724,6 @@ const PatientProfilePage = () => {
           
           <div className="form-field-modern full-width">
             <label className="form-label-modern">
-              <span className="label-icon">💊</span>
               Current Medications
             </label>
             <textarea
@@ -722,7 +739,6 @@ const PatientProfilePage = () => {
           
           <div className="form-field-modern full-width">
             <label className="form-label-modern">
-              <span className="label-icon">🏥</span>
               Past Surgeries/Hospitalizations
             </label>
             <textarea
@@ -738,7 +754,6 @@ const PatientProfilePage = () => {
           
           <div className="form-field-modern full-width">
             <label className="form-label-modern">
-              <span className="label-icon">🩺</span>
               Chronic Conditions
             </label>
             <textarea
@@ -754,7 +769,6 @@ const PatientProfilePage = () => {
           
           <div className="form-field-modern full-width">
             <label className="form-label-modern">
-              <span className="label-icon">👨‍⚕️</span>
               Family Medical History
             </label>
             <textarea

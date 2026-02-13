@@ -947,7 +947,7 @@ const FertilityFillFormPage = () => {
             title="Preview Report"
             style={{ background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' }}
           >
-            <span style={{ marginRight: '5px' }}>👁️</span>
+            <span style={{ marginRight: '5px' }}>Preview</span>
           </button>
           <button className="btn btn-success" onClick={saveForm}>
             Save Form

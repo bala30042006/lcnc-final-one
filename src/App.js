@@ -11,16 +11,17 @@ import FertilityPage from './components/FertilityPage';
 import FertilityCreatePage from './components/FertilityCreatePage';
 import FertilityFillPage from './components/FertilityFillFormPage';
 import FertilityTemplateEditor from './components/FertilityTemplateEditor';
+import DashboardPage from './components/DashboardPage';
 
 // Main App component with navigation matching the workflow
 function App() {
-  const [currentPage, setCurrentPage] = useState('patient-details');
+  const [currentPage, setCurrentPage] = useState('dashboard');
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   // Handle hash-based navigation
   useEffect(() => {
     const handleHashChange = () => {
-      const hash = window.location.hash.slice(1) || 'patient-details';
+      const hash = window.location.hash.slice(1) || 'dashboard';
       setCurrentPage(hash);
     };
 
@@ -74,6 +75,14 @@ function App() {
         <div className="nav-subtitle">Intelligent Healthcare Management</div>
       </div>
       <div className="nav-links">
+        <a 
+          href="#dashboard"
+          className={`nav-link ${currentPage === 'dashboard' ? 'active' : ''}`}
+          onClick={() => setCurrentPage('dashboard')}
+        >
+          <span className="nav-icon"></span>
+          <span className="nav-text">Dashboard</span>
+        </a>
         <a 
           href="#patient-details"
           className={`nav-link ${currentPage === 'patient-details' ? 'active' : ''}`}
@@ -150,12 +159,7 @@ function App() {
           {currentPage === 'report-preview' && <ReportPreviewPage />}
           
           {/* Placeholder pages for other navigation items */}
-          {currentPage === 'dashboard' && (
-            <div style={{ padding: '20px' }}>
-              <h2>Dashboard</h2>
-              <p>Dashboard content would go here.</p>
-            </div>
-          )}
+          {currentPage === 'dashboard' && <DashboardPage />}
           {currentPage === 'billing' && (
             <div style={{ padding: '20px' }}>
               <h2>Patient Billing</h2>

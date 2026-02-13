@@ -32,14 +32,6 @@ const FertilityPage = () => {
           <h3>Fill Fertility Form</h3>
           <p>Fill fertility details for patient</p>
         </div>
-
-        <div
-          className="card"
-          onClick={() => window.location.hash = '#fertility-template'}
-        >
-          <h3>Edit Template</h3>
-          <p>Customize fertility form template</p>
-        </div>
       </div>
     </div>
   );
