@@ -1,0 +1,1044 @@
+/* Fertility Fill Form Styles */
+.fertility-fill-form-container {
+  margin-left: 260px;
+  padding: 20px;
+  background: #f8f9fa;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Form Header */
+.form-header {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form-header h2 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.form-header p {
+  margin: 5px 0 0 0;
+  color: #6c757d;
+  font-size: 14px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Card Styles */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  margin: 0 0 15px 0;
+  color: #2c3e50;
+  font-size: 18px;
+  font-weight: 600;
+  border-bottom: 2px solid #82223f;
+  padding-bottom: 8px;
+}
+
+/* Form Styles */
+.fertility-form {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+.form-section {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.form-section:last-child {
+  border-bottom: none;
+}
+
+.form-section h3 {
+  margin: 0 0 20px 0;
+  color: #2c3e50;
+  font-size: 20px;
+  font-weight: 600;
+  background: #f8f9fa;
+  padding: 12px 15px;
+  border-radius: 6px;
+  border-left: 4px solid #82223f;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+/* Grid layout: 2 fields per row, textarea/table full width - professional hospital report look */
+.form-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px 24px;
+  margin-bottom: 8px;
+}
+
+.form-fields-grid .form-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-field {
+  flex: 1;
+  min-width: 200px;
+}
+
+.form-field.full-width {
+  flex: 1 1 100%;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #495057;
+  font-size: 14px;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: #82223f;
+  box-shadow: 0 0 0 2px rgba(130, 34, 63, 0.25);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Table Styles */
+.table-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+  align-items: center;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 4px;
+}
+
+.table-row .form-field {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+/* Fill form data table (editable table in form) */
+.fill-form-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 8px;
+}
+
+.fill-form-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.fill-form-table th,
+.fill-form-table td {
+  border: 1px solid #dee2e6;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.fill-form-table thead th {
+  background: #f8f9fa;
+  font-weight: 600;
+  color: #495057;
+  font-size: 13px;
+}
+
+.fill-form-table .table-actions-col,
+.fill-form-table .table-actions-cell {
+  width: 90px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.fill-form-table .table-cell-input {
+  width: 100%;
+  min-width: 80px;
+  margin: 0;
+  padding: 6px 8px;
+  font-size: 13px;
+}
+
+.table-toolbar {
+  margin-top: 10px;
+}
+
+.btn-add-row {
+  padding: 6px 14px;
+  font-size: 13px;
+  background: #82223f;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-add-row:hover {
+  background: #6b1c34;
+}
+
+.btn-remove-row {
+  padding: 4px 10px;
+  font-size: 12px;
+  background: #6c757d;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-remove-row:hover {
+  background: #5a6268;
+}
+
+/* Report view table */
+.report-field-block {
+  margin-bottom: 16px;
+}
+
+.report-field-block .report-field-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #495057;
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #dee2e6;
+  margin-top: 4px;
+}
+
+.report-table th,
+.report-table td {
+  border: 1px solid #dee2e6;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.report-table thead th {
+  background: #f8f9fa;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* Report grid layout: 2 fields per row, tables full width */
+.report-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 32px;
+}
+
+.report-fields-grid .report-field-block.full-width,
+.report-fields-grid .report-field-row.full-width {
+  grid-column: 1 / -1;
+}
+
+/* Preview modal - grid layout and Edit Structure toggle */
+.preview-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 24px;
+}
+
+.preview-fields-grid .preview-field-cell.full-width {
+  grid-column: 1 / -1;
+}
+
+.preview-fields-grid.live-preview-mode .preview-field-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.edit-structure-toggle {
+  margin-left: auto;
+}
+
+.preview-edit-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.preview-edit-row .preview-field-label {
+  min-width: 140px;
+  flex-shrink: 0;
+}
+
+.field-input-edit,
+.field-textarea-edit {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.field-textarea-edit {
+  min-height: 60px;
+  resize: vertical;
+}
+
+/* Button Styles */
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary {
+  background: #82223f;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #2980b9;
+}
+
+.btn-success {
+  background: #27ae60;
+  color: white;
+}
+
+.btn-success:hover {
+  background: #229954;
+}
+
+.btn-secondary {
+  background: #6c757d;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #5a6268;
+}
+
+.btn-danger {
+  background: #e74c3c;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #c0392b;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+/* Saved Records Section */
+.saved-records-section {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-top: 20px;
+}
+
+.saved-records-section h3 {
+  margin: 0 0 20px 0;
+  color: #2c3e50;
+  font-size: 20px;
+  font-weight: 600;
+  border-bottom: 2px solid #82223f;
+  padding-bottom: 8px;
+}
+
+.records-list {
+  display: grid;
+  gap: 15px;
+}
+
+.record-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.record-card:hover {
+  background: #e9ecef;
+  border-color: #82223f;
+}
+
+.record-info h4 {
+  margin: 0 0 5px 0;
+  color: #2c3e50;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.record-info p {
+  margin: 0;
+  color: #6c757d;
+  font-size: 14px;
+}
+
+.record-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Report Styles */
+.fertility-report-container {
+  margin-left: 260px;
+  padding: 20px;
+  background: #f8f9fa;
+  min-height: 100vh;
+}
+
+.report-header {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.report-header h2 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.report-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.report-content {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.report-header-info {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.report-header-info h1 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.report-header-info p {
+  margin: 10px 0 0 0;
+  color: #6c757d;
+  font-size: 16px;
+}
+
+.report-section {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.report-section:last-child {
+  border-bottom: none;
+}
+
+.report-section h3 {
+  margin: 0 0 15px 0;
+  color: #2c3e50;
+  font-size: 20px;
+  font-weight: 600;
+  border-bottom: 2px solid #82223f;
+  padding-bottom: 8px;
+}
+
+.report-field-row {
+  display: flex;
+  margin-bottom: 10px;
+  align-items: flex-start;
+}
+
+.report-field-label {
+  font-weight: 600;
+  color: #495057;
+  width: 200px;
+  flex-shrink: 0;
+  padding-right: 15px;
+}
+
+.report-field-value {
+  color: #2c3e50;
+  flex: 1;
+  word-break: break-word;
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  background: white;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.report-table th,
+.report-table td {
+  border: 1px solid #e9ecef;
+  padding: 12px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.report-table th {
+  background: #f8f9fa;
+  font-weight: 600;
+  color: #2c3e50;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.report-table tr:nth-child(even) {
+  background: #f8f9fa;
+}
+
+.report-table tr:hover {
+  background: #e9ecef;
+}
+
+/* Print Styles */
+@media print {
+  .fertility-report-container {
+    margin: 0;
+    padding: 0;
+    background: white;
+  }
+  
+  .report-header {
+    display: none;
+  }
+  
+  .report-content {
+    box-shadow: none;
+    border-radius: 0;
+    padding: 20px;
+  }
+}
+
+/* Template Styles */
+.template-list {
+  display: grid;
+  gap: 15px;
+}
+
+.template-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.template-item:hover {
+  background: #e9ecef;
+  border-color: #82223f;
+}
+
+.template-info h4 {
+  margin: 0 0 5px 0;
+  color: #2c3e50;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.template-info p {
+  margin: 0;
+  color: #6c757d;
+  font-size: 14px;
+}
+
+.template-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Dialog Styles */
+.dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.dialog {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  min-width: 400px;
+  max-width: 90%;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 20px 0 20px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.dialog-header h3 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.dialog-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #6c757d;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.dialog-close:hover {
+  background: #f8f9fa;
+  color: #2c3e50;
+}
+
+.dialog-content {
+  padding: 20px;
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #e9ecef;
+}
+
+/* Template info styling */
+.template-info {
+  font-size: 0.9rem;
+  color: #666;
+  font-style: italic;
+  margin: 5px 0;
+}
+
+/* Required field indicator */
+.required {
+  color: #e74c3c;
+  font-weight: bold;
+  margin-left: 4px;
+}
+
+/* Radio group styles */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: #495057;
+}
+
+.radio-label input[type="radio"] {
+  margin: 0;
+}
+@media (max-width: 1024px) {
+  .fertility-fill-form-container,
+  .fertility-report-container {
+    margin-left: 0;
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .fertility-fill-form-container,
+  .fertility-report-container {
+    margin-left: 0;
+    padding: 1rem;
+  }
+
+  .form-header,
+  .report-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .form-header h2,
+  .report-header h2 {
+    font-size: 1.25rem;
+  }
+
+  .form-actions,
+  .report-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .form-actions .btn,
+  .report-actions .btn {
+    width: 100%;
+  }
+  
+  .form-row {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .form-field {
+    min-width: 100%;
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+  
+  .table-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+  
+  .record-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+  
+  .record-actions {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .record-actions .btn {
+    flex: 1;
+    min-width: 120px;
+  }
+  
+  .report-content {
+    padding: 1.5rem;
+  }
+
+  .report-header-info h1 {
+    font-size: 1.5rem;
+  }
+
+  .report-header-info p {
+    font-size: 0.9rem;
+  }
+  
+  .report-field-row {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .report-field-label {
+    width: 100%;
+    padding-right: 0;
+    margin-bottom: 0.5rem;
+  }
+
+  .report-table {
+    font-size: 0.85rem;
+    overflow-x: auto;
+    display: block;
+  }
+
+  .report-table th,
+  .report-table td {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .fertility-fill-form-container,
+  .fertility-report-container {
+    padding: 0.75rem;
+  }
+
+  .form-header,
+  .report-header {
+    padding: 0.75rem;
+  }
+
+  .form-header h2,
+  .report-header h2 {
+    font-size: 1.1rem;
+  }
+
+  .card {
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .card h3 {
+    font-size: 1rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .form-section {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+  }
+
+  .form-section h3 {
+    font-size: 1.1rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .form-field label {
+    font-size: 0.85rem;
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    padding: 0.75rem;
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+
+  .btn {
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .btn-sm {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .report-content {
+    padding: 1rem;
+  }
+
+  .report-header-info h1 {
+    font-size: 1.25rem;
+  }
+
+  .report-section h3 {
+    font-size: 1rem;
+  }
+
+  .report-field-label {
+    font-size: 0.8rem;
+  }
+
+  .report-field-value {
+    font-size: 0.9rem;
+  }
+
+  .report-table {
+    font-size: 0.75rem;
+  }
+
+  .report-table th,
+  .report-table td {
+    padding: 0.5rem 0.375rem;
+    font-size: 0.75rem;
+  }
+
+  .saved-records-section {
+    padding: 1rem;
+  }
+
+  .saved-records-section h3 {
+    font-size: 1.1rem;
+  }
+
+  .record-card {
+    padding: 0.875rem;
+  }
+
+  .record-info h4 {
+    font-size: 0.9rem;
+  }
+
+  .record-info p {
+    font-size: 0.8rem;
+  }
+
+  .dialog {
+    min-width: auto;
+    width: 95%;
+    margin: 0.5rem;
+  }
+
+  .dialog-header {
+    padding: 1rem 1rem 0 1rem;
+  }
+
+  .dialog-header h3 {
+    font-size: 1rem;
+  }
+
+  .dialog-content {
+    padding: 1rem;
+  }
+
+  .dialog-actions {
+    padding: 1rem;
+    flex-direction: column;
+  }
+
+  .dialog-actions .btn {
+    width: 100%;
+  }
+}
+
+/* ========== PRINT STYLES - Clean hospital report, no edit controls ========== */
+@media print {
+  .form-actions,
+  .form-header .btn,
+  .preview-actions,
+  .edit-structure-toggle,
+  .modal-actions,
+  .section-actions,
+  .modal-overlay .btn,
+  .report-header .btn,
+  .report-actions,
+  .card,
+  .fertility-form,
+  .saved-records-section,
+  .btn,
+  button,
+  .field-item[draggable],
+  .add-section-btn,
+  .remove-section-btn,
+  .delete-field-btn,
+  .btn-add-row,
+  .btn-remove-row {
+    display: none !important;
+  }
+
+  .fertility-fill-form-container,
+  .modal-content,
+  .report-content,
+  body {
+    background: white !important;
+  }
+
+  .template-preview-overlay,
+  .modal-overlay {
+    position: static !important;
+    background: transparent !important;
+  }
+
+  .template-preview-modal,
+  .modal-content {
+    box-shadow: none !important;
+    max-height: none !important;
+  }
+
+  .report-fields-grid,
+  .preview-fields-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px 24px !important;
+  }
+
+  .report-section,
+  .preview-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .report-table,
+  .preview-table {
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,177 @@
+/* ============================================
+   DYNAMIC COMPONENTS INTEGRATION STYLES
+   ============================================ */
+
+/* Small table preview in properties panel */
+.table-preview {
+  max-height: 300px;
+  overflow: auto;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  margin-top: 0.5rem;
+}
+
+.small-table .dynamic-table-container {
+  box-shadow: none;
+  border: none;
+  border-radius: 0;
+}
+
+.small-table .table-header-controls {
+  padding: 0.75rem 1rem;
+  background: rgba(130, 34, 63, 0.03);
+}
+
+.small-table .table-title {
+  font-size: 1rem;
+}
+
+.small-table .btn-sm {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.75rem;
+}
+
+.small-table .dynamic-table th {
+  padding: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.small-table .dynamic-table td {
+  padding: 0.4rem;
+}
+
+.small-table .cell-input {
+  padding: 0.3rem 0.5rem;
+  font-size: 0.8rem;
+}
+
+/* Small medications grid preview in properties panel */
+.medications-preview {
+  max-height: 350px;
+  overflow: auto;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  margin-top: 0.5rem;
+}
+
+.small-medications .medications-grid-container {
+  box-shadow: none;
+  border: none;
+  border-radius: 0;
+}
+
+.small-medications .medications-header {
+  padding: 0.75rem 1rem;
+  background: rgba(130, 34, 63, 0.03);
+}
+
+.small-medications .medications-title {
+  font-size: 1rem;
+}
+
+.small-medications .medications-list {
+  padding: 1rem;
+}
+
+.small-medications .medication-card {
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.small-medications .medication-name {
+  font-size: 0.95rem;
+}
+
+.small-medications .detail-input,
+.small-medications .detail-select,
+.small-medications .detail-textarea {
+  padding: 0.3rem 0.5rem;
+  font-size: 0.8rem;
+}
+
+.small-medications .add-medication-form {
+  padding: 1rem;
+}
+
+.small-medications .form-group {
+  margin-bottom: 0.75rem;
+}
+
+.small-medications .form-input,
+.small-medications .form-select,
+.small-medications .form-textarea {
+  padding: 0.4rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+.small-medications .medication-form-grid {
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.small-medications .templates-grid {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.small-medications .template-btn {
+  padding: 0.4rem 0.6rem;
+  font-size: 0.75rem;
+}
+
+/* Field type indicators */
+.field-type.table {
+  background: linear-gradient(135deg, #82223f 0%, #82223f 100%);
+}
+
+.field-type.medications {
+  background: linear-gradient(135deg, #82223f 0%, #82223f 100%);
+}
+
+/* Component preview in template fields */
+.template-field[data-field-type="table"] {
+  border-left: 4px solid #82223f;
+}
+
+.template-field[data-field-type="medications"] {
+  border-left: 4px solid #82223f;
+}
+
+/* Responsive adjustments for small previews */
+@media (max-width: 1200px) {
+  .table-preview,
+  .medications-preview {
+    max-height: 250px;
+  }
+  
+  .small-table .dynamic-table th,
+  .small-table .dynamic-table td {
+    padding: 0.4rem;
+    font-size: 0.75rem;
+  }
+  
+  .small-medications .detail-input,
+  .small-medications .detail-select,
+  .small-medications .detail-textarea {
+    padding: 0.25rem 0.4rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .table-preview,
+  .medications-preview {
+    max-height: 200px;
+  }
+  
+  .small-table .table-header-controls,
+  .small-medications .medications-header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .small-table .table-actions,
+  .small-medications .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
